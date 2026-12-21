@@ -1,0 +1,355 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --app-bg: #f3f1ec;
+  --app-surface: rgba(252, 250, 247, 0.80);
+  --app-surface-strong: rgba(255, 254, 252, 0.92);
+  --app-surface-muted: rgba(235, 231, 224, 0.72);
+  --app-border: rgba(34, 42, 39, 0.10);
+  --app-border-strong: rgba(34, 42, 39, 0.18);
+  --app-ink: #1e2624;
+  --app-ink-muted: #52605b;
+  --app-accent: #4c6d63;
+  --app-accent-soft: rgba(76, 109, 99, 0.14);
+  --app-accent-ink: #f8faf9;
+  --app-scrim: rgba(244, 241, 236, 0.50);
+  --app-blur: 14px;
+  --font-display: 'Manrope', system-ui, -apple-system, sans-serif;
+  --font-body: 'Onest', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+.dark {
+  --app-bg: #131917;
+  --app-surface: rgba(21, 28, 26, 0.72);
+  --app-surface-strong: rgba(25, 34, 31, 0.88);
+  --app-surface-muted: rgba(34, 46, 42, 0.65);
+  --app-border: rgba(232, 240, 236, 0.11);
+  --app-border-strong: rgba(232, 240, 236, 0.22);
+  --app-ink: #eef2f0;
+  --app-ink-muted: #a6b4ae;
+  --app-accent: #9bbdaf;
+  --app-accent-soft: rgba(155, 189, 175, 0.18);
+  --app-accent-ink: #131d19;
+  --app-scrim: rgba(11, 16, 14, 0.48);
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--app-ink);
+  background-color: var(--app-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.surface-panel {
+  background-color: var(--app-surface);
+  border: 1px solid var(--app-border);
+  backdrop-filter: blur(var(--app-blur));
+  -webkit-backdrop-filter: blur(var(--app-blur));
+}
+
+.surface-strong {
+  background-color: var(--app-surface-strong);
+  border: 1px solid var(--app-border);
+  backdrop-filter: blur(var(--app-blur));
+  -webkit-backdrop-filter: blur(var(--app-blur));
+}
+
+.surface-muted {
+  background-color: var(--app-surface-muted);
+}
+
+.btn-accent {
+  background-color: var(--app-accent);
+  color: var(--app-accent-ink);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), opacity 150ms ease;
+}
+
+.btn-accent:hover {
+  opacity: 0.92;
+}
+
+.btn-accent:active {
+  transform: scale(0.98);
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* Smooth compositor-only animations */
+@keyframes float-up-fade {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.86);
+  }
+  18% {
+    opacity: 1;
+    transform: translateY(-6px) scale(1.06);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-110px) scale(0.96);
+  }
+}
+
+@keyframes gentle-bob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes nudge-pop {
+  0% { transform: scale(1); }
+  25% { transform: scale(1.08) rotate(-2deg); }
+  55% { transform: scale(1.04) rotate(2deg); }
+  100% { transform: scale(1); }
+}
+
+@keyframes zzz-drift {
+  0% {
+    opacity: 0;
+    transform: translate(0, 4px) scale(0.8);
+  }
+  30% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(10px, -18px) scale(1.1);
+  }
+}
+
+.animate-float-up {
+  animation: float-up-fade 1.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-gentle-bob {
+  animation: gentle-bob 4.2s ease-in-out infinite;
+}
+
+.animate-nudge-pop {
+  animation: nudge-pop 520ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-zzz {
+  animation: zzz-drift 2.4s ease-in-out infinite;
+}
+
+@keyframes rain-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-2px);
+  }
+  30% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes sparkle-twinkle {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes pet-blink {
+  0%, 92%, 100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.12);
+  }
+}
+
+.animate-rain {
+  animation: rain-drop 1.4s linear infinite;
+}
+
+.animate-sparkle {
+  animation: sparkle-twinkle 2.1s ease-in-out infinite;
+}
+
+.animate-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pet-blink 4.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-gentle-bob,
+  .animate-nudge-pop,
+  .animate-float-up,
+  .animate-zzz,
+  .animate-rain,
+  .animate-sparkle,
+  .animate-blink {
+    animation: none;
+  }
+}
+
+/* Subtle custom scrollbars */
+.soft-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.soft-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.soft-scroll::-webkit-scrollbar-thumb {
+  background: var(--app-border-strong);
+  border-radius: 9999px;
+}
+
+/* Range input styling */
+input[type='range'].theme-slider {
+  accent-color: var(--app-accent);
+}
+
+/* Starry night atmospheric mode (auto from 20:00 or preview) */
+.starry-night {
+  --app-bg: #0b1021;
+  --app-surface: rgba(15, 22, 46, 0.72);
+  --app-surface-strong: rgba(20, 29, 59, 0.88);
+  --app-surface-muted: rgba(28, 39, 76, 0.62);
+  --app-border: rgba(199, 212, 255, 0.14);
+  --app-border-strong: rgba(199, 212, 255, 0.28);
+  --app-ink: #eef1ff;
+  --app-ink-muted: #a6b1d8;
+  --app-accent: #b5c3ff;
+  --app-accent-soft: rgba(181, 195, 255, 0.18);
+  --app-accent-ink: #0f152e;
+  --app-scrim: rgba(8, 12, 28, 0.56);
+}
+
+@keyframes stars-drift {
+  0%, 100% { opacity: 0.72; }
+  50% { opacity: 1; }
+}
+
+.starry-backdrop {
+  background:
+    radial-gradient(ellipse 80% 50% at 80% 10%, rgba(126, 145, 255, 0.22), transparent 60%),
+    radial-gradient(ellipse 65% 45% at 18% 82%, rgba(168, 126, 232, 0.14), transparent 65%),
+    linear-gradient(180deg, #090d1f 0%, #101733 52%, #151835 100%);
+}
+
+.starry-layer-a,
+.starry-layer-b {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-repeat: repeat;
+}
+
+.starry-layer-a {
+  background-image:
+    radial-gradient(1.5px 1.5px at 24px 36px, #ffffff 95%, transparent),
+    radial-gradient(1.2px 1.2px at 110px 78px, #d8e2ff 95%, transparent),
+    radial-gradient(1.8px 1.8px at 180px 22px, #fff7d6 95%, transparent),
+    radial-gradient(1px 1px at 64px 140px, #ffffff 90%, transparent),
+    radial-gradient(1.4px 1.4px at 212px 168px, #c8d5ff 95%, transparent),
+    radial-gradient(1.1px 1.1px at 142px 198px, #ffffff 90%, transparent);
+  background-size: 260px 240px;
+  animation: stars-drift 4.5s ease-in-out infinite;
+}
+
+.starry-layer-b {
+  background-image:
+    radial-gradient(1.3px 1.3px at 52px 44px, #dbe4ff 95%, transparent),
+    radial-gradient(2px 2px at 195px 90px, #fff2c6 95%, transparent),
+    radial-gradient(1px 1px at 28px 180px, #ffffff 90%, transparent),
+    radial-gradient(1.5px 1.5px at 245px 195px, #cbd8ff 95%, transparent),
+    radial-gradient(1.2px 1.2px at 130px 120px, #ffffff 90%, transparent);
+  background-size: 310px 270px;
+  animation: stars-drift 6.2s ease-in-out infinite reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .starry-layer-a,
+  .starry-layer-b {
+    animation: none;
+  }
+}
+
+/* User-selectable interface fonts */
+html[data-font='modern'] {
+  --font-display: 'Manrope', system-ui, -apple-system, sans-serif;
+  --font-body: 'Onest', system-ui, -apple-system, sans-serif;
+}
+
+html[data-font='rounded'] {
+  --font-display: 'Comfortaa', system-ui, -apple-system, sans-serif;
+  --font-body: 'Nunito', system-ui, -apple-system, sans-serif;
+}
+
+html[data-font='editorial'] {
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'Lora', Georgia, 'Times New Roman', serif;
+}
+
+html[data-font='clean'] {
+  --font-display: 'Rubik', system-ui, -apple-system, sans-serif;
+  --font-body: 'Rubik', system-ui, -apple-system, sans-serif;
+}
+
+html[data-font='mono'] {
+  --font-display: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-body: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+/* User-selectable base text scale */
+html[data-font-scale='compact'] {
+  font-size: 14.5px;
+}
+
+html[data-font-scale='normal'] {
+  font-size: 16px;
+}
+
+html[data-font-scale='large'] {
+  font-size: 17.5px;
+}
+
+/* Reduced motion preference */
+html[data-reduce-motion='true'] *,
+html[data-reduce-motion='true'] *::before,
+html[data-reduce-motion='true'] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+

@@ -1,0 +1,1062 @@
+{
+  "PORUCH": {
+    "roomId": "PORUCH",
+    "joinedSlots": [
+      "a",
+      "b"
+    ],
+    "distanceKm": 618,
+    "startedAt": "2026-07-31",
+    "updatedAt": 1797771659177,
+    "members": {
+      "a": {
+        "id": "a",
+        "name": "Софія",
+        "petName": "Морі",
+        "petKind": "shiba",
+        "status": "free",
+        "statusNote": "Заварила чай, можна писати або глянути щось",
+        "city": "Київ",
+        "timezone": "Europe/Kyiv",
+        "lastSeen": 1797772333921,
+        "isSleeping": false,
+        "sleepStartedAt": null,
+        "lastActivityAt": 1797771659177,
+        "online": false,
+        "petAffection": 78,
+        "petEnergy": 84
+      },
+      "b": {
+        "id": "b",
+        "name": "Максим",
+        "petName": "Юна",
+        "petKind": "cat",
+        "status": "school",
+        "statusNote": "На парах до 14:30, потім вільний",
+        "city": "Варшава",
+        "timezone": "Europe/Warsaw",
+        "lastSeen": 1797770819177,
+        "isSleeping": false,
+        "sleepStartedAt": null,
+        "lastActivityAt": 1797770819177,
+        "online": false,
+        "petAffection": 72,
+        "petEnergy": 68
+      }
+    },
+    "messages": [
+      {
+        "id": "seed-msg-1",
+        "senderId": "b",
+        "text": "Привіт! Сьогодні ввечері дивимось ту саму стрічку чи просто послухаємо лоу-фай?",
+        "kind": "text",
+        "reactions": {
+          "🤍": [
+            "a"
+          ]
+        },
+        "createdAt": 1797768779177
+      },
+      {
+        "id": "seed-msg-2",
+        "senderId": "a",
+        "text": "Давай спочатку музику на фоні, а о девʼятій ввімкнемо фільм ☕",
+        "kind": "text",
+        "reactions": {},
+        "createdAt": 1797769139177
+      }
+    ],
+    "moods": [
+      {
+        "id": "seed-mood-1",
+        "memberId": "a",
+        "mood": "calm",
+        "note": "Тихий ранок без поспіху",
+        "createdAt": 1797678059177
+      },
+      {
+        "id": "seed-mood-2",
+        "memberId": "b",
+        "mood": "warm",
+        "note": "Зрадів нашій розмові вчора",
+        "createdAt": 1797703259177
+      },
+      {
+        "id": "seed-mood-3",
+        "memberId": "a",
+        "mood": "inspired",
+        "note": "Склала плейліст для поїздки",
+        "createdAt": 1797728459177
+      },
+      {
+        "id": "seed-mood-4",
+        "memberId": "b",
+        "mood": "tired",
+        "note": "Довга дорога, хочу відпочити",
+        "createdAt": 1797750059177
+      },
+      {
+        "id": "seed-mood-5",
+        "memberId": "a",
+        "mood": "joy",
+        "note": "Нарешті сонце за вікном",
+        "createdAt": 1797764459177
+      }
+    ],
+    "sleepLogs": [
+      {
+        "id": "seed-sl-a1",
+        "memberId": "a",
+        "bedtime": 1797720000000,
+        "wakeTime": 1797747360000,
+        "quality": 4,
+        "source": "auto",
+        "note": "Визначено за активністю"
+      },
+      {
+        "id": "seed-sl-a2",
+        "memberId": "a",
+        "bedtime": 1797636000000,
+        "wakeTime": 1797660480000,
+        "quality": 3,
+        "source": "auto",
+        "note": "Трохи пізно лягла"
+      },
+      {
+        "id": "seed-sl-a3",
+        "memberId": "a",
+        "bedtime": 1797549300000,
+        "wakeTime": 1797578460000,
+        "quality": 5,
+        "source": "quick",
+        "note": "Чудово виспалась"
+      },
+      {
+        "id": "seed-sl-a4",
+        "memberId": "a",
+        "bedtime": 1797469200000,
+        "wakeTime": 1797492240000,
+        "quality": 3,
+        "source": "manual",
+        "note": "Дочитувала книгу"
+      },
+      {
+        "id": "seed-sl-a5",
+        "memberId": "a",
+        "bedtime": 1797375000000,
+        "wakeTime": 1797401280000,
+        "quality": 4,
+        "source": "auto",
+        "note": "Спокійна ніч"
+      },
+      {
+        "id": "seed-sl-b1",
+        "memberId": "b",
+        "bedtime": 1797725700000,
+        "wakeTime": 1797751620000,
+        "quality": 4,
+        "source": "auto",
+        "note": "Нормальний ритм"
+      },
+      {
+        "id": "seed-sl-b2",
+        "memberId": "b",
+        "bedtime": 1797633900000,
+        "wakeTime": 1797662340000,
+        "quality": 5,
+        "source": "quick",
+        "note": "Глибокий сон"
+      },
+      {
+        "id": "seed-sl-b3",
+        "memberId": "b",
+        "bedtime": 1797551400000,
+        "wakeTime": 1797574800000,
+        "quality": 3,
+        "source": "auto",
+        "note": "Прокинувся від будильника"
+      }
+    ],
+    "media": {
+      "mode": "music",
+      "trackId": "rainy-loft",
+      "activePlaylistItemId": null,
+      "videoUrl": "",
+      "videoTitle": "Вечірній кінозал",
+      "isPlaying": false,
+      "positionSec": 0,
+      "updatedAt": 1797771659177,
+      "updatedBy": "a"
+    },
+    "playlist": [],
+    "bucketList": [
+      {
+        "id": "seed-bk-1",
+        "title": "Переглянути «Труднощі перекладу» ввечері",
+        "category": "movie",
+        "addedBy": "a",
+        "done": false,
+        "createdAt": 1797512459177
+      },
+      {
+        "id": "seed-bk-2",
+        "title": "Зібрати спільний осінній плейліст",
+        "category": "music",
+        "addedBy": "b",
+        "done": false,
+        "createdAt": 1797598859177
+      },
+      {
+        "id": "seed-bk-3",
+        "title": "Запланувати вихідні та купити квитки",
+        "category": "plan",
+        "addedBy": "a",
+        "done": false,
+        "createdAt": 1797685259177
+      },
+      {
+        "id": "seed-bk-4",
+        "title": "Надсилати по одному фото дня щовечора",
+        "category": "talk",
+        "addedBy": "b",
+        "done": true,
+        "createdAt": 1797339659177
+      }
+    ],
+    "wishlist": [],
+    "dailySongs": [],
+    "schedule": [],
+    "careNotes": [],
+    "drawing": {
+      "dataUrl": null,
+      "updatedBy": null,
+      "updatedAt": 0
+    }
+  },
+  "QJQ-WHT": {
+    "roomId": "QJQ-WHT",
+    "joinedSlots": [
+      "a",
+      "b"
+    ],
+    "distanceKm": 618,
+    "startedAt": "2026-07-31",
+    "updatedAt": 1797772309186,
+    "members": {
+      "a": {
+        "id": "a",
+        "name": "Максим",
+        "petName": "Юна",
+        "petKind": "shiba",
+        "status": "free",
+        "statusNote": "Заварила чай, можна писати або глянути щось",
+        "city": "Варшава",
+        "timezone": "Europe/Kyiv",
+        "lastSeen": 1797772446273,
+        "isSleeping": false,
+        "sleepStartedAt": null,
+        "lastActivityAt": 1797772303223,
+        "online": false,
+        "petAffection": 78,
+        "petEnergy": 84,
+        "birthday": "2012-12-27"
+      },
+      "b": {
+        "id": "b",
+        "name": "Максим",
+        "petName": "Юна",
+        "petKind": "cat",
+        "status": "free",
+        "statusNote": "На парах до 14:30, потім вільний",
+        "city": "Варшава",
+        "timezone": "Europe/Warsaw",
+        "lastSeen": 1797795200221,
+        "isSleeping": false,
+        "sleepStartedAt": null,
+        "lastActivityAt": 1797795195303,
+        "online": true,
+        "petAffection": 78,
+        "petEnergy": 68,
+        "birthday": "2012-12-27",
+        "userAvatarUrl": "data:image/jpeg;base64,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",
+        "petReaction": {
+          "key": "attention",
+          "emoji": "👀",
+          "text": "Тихо тягнеться лапкою по увагу",
+          "fromId": "a",
+          "at": 1797772309186
+        }
+      }
+    },
+    "messages": [
+      {
+        "id": "seed-msg-1",
+        "senderId": "b",
+        "text": "Привіт! Сьогодні ввечері дивимось ту саму стрічку чи просто послухаємо лоу-фай?",
+        "kind": "text",
+        "reactions": {
+          "🤍": [
+            "a"
+          ]
+        },
+        "createdAt": 1797768784100
+      },
+      {
+        "id": "seed-msg-2",
+        "senderId": "a",
+        "text": "Давай спочатку музику на фоні, а о девʼятій ввімкнемо фільм ☕",
+        "kind": "text",
+        "reactions": {},
+        "createdAt": 1797769144100
+      },
+      {
+        "id": "msg-mxvv7q2q-8djkf6",
+        "senderId": "a",
+        "text": "Трошки бракує твоєї уваги сьогодні",
+        "kind": "nudge",
+        "nudgeKey": "attention",
+        "reactions": {},
+        "createdAt": 1797772307138
+      },
+      {
+        "id": "msg-mxvv7riq-3xqy1c",
+        "senderId": "a",
+        "text": "Трошки бракує твоєї уваги сьогодні",
+        "kind": "nudge",
+        "nudgeKey": "attention",
+        "reactions": {},
+        "createdAt": 1797772309010
+      }
+    ],
+    "moods": [
+      {
+        "id": "seed-mood-1",
+        "memberId": "a",
+        "mood": "calm",
+        "note": "Тихий ранок без поспіху",
+        "createdAt": 1797678064100
+      },
+      {
+        "id": "seed-mood-2",
+        "memberId": "b",
+        "mood": "warm",
+        "note": "Зрадів нашій розмові вчора",
+        "createdAt": 1797703264100
+      },
+      {
+        "id": "seed-mood-3",
+        "memberId": "a",
+        "mood": "inspired",
+        "note": "Склала плейліст для поїздки",
+        "createdAt": 1797728464100
+      },
+      {
+        "id": "seed-mood-4",
+        "memberId": "b",
+        "mood": "tired",
+        "note": "Довга дорога, хочу відпочити",
+        "createdAt": 1797750064100
+      },
+      {
+        "id": "seed-mood-5",
+        "memberId": "a",
+        "mood": "joy",
+        "note": "Нарешті сонце за вікном",
+        "createdAt": 1797764464100
+      }
+    ],
+    "sleepLogs": [
+      {
+        "id": "seed-sl-a1",
+        "memberId": "a",
+        "bedtime": 1797720000000,
+        "wakeTime": 1797747360000,
+        "quality": 4,
+        "source": "auto",
+        "note": "Визначено за активністю"
+      },
+      {
+        "id": "seed-sl-a2",
+        "memberId": "a",
+        "bedtime": 1797636000000,
+        "wakeTime": 1797660480000,
+        "quality": 3,
+        "source": "auto",
+        "note": "Трохи пізно лягла"
+      },
+      {
+        "id": "seed-sl-a3",
+        "memberId": "a",
+        "bedtime": 1797549300000,
+        "wakeTime": 1797578460000,
+        "quality": 5,
+        "source": "quick",
+        "note": "Чудово виспалась"
+      },
+      {
+        "id": "seed-sl-a4",
+        "memberId": "a",
+        "bedtime": 1797469200000,
+        "wakeTime": 1797492240000,
+        "quality": 3,
+        "source": "manual",
+        "note": "Дочитувала книгу"
+      },
+      {
+        "id": "seed-sl-a5",
+        "memberId": "a",
+        "bedtime": 1797375000000,
+        "wakeTime": 1797401280000,
+        "quality": 4,
+        "source": "auto",
+        "note": "Спокійна ніч"
+      },
+      {
+        "id": "seed-sl-b1",
+        "memberId": "b",
+        "bedtime": 1797725700000,
+        "wakeTime": 1797751620000,
+        "quality": 4,
+        "source": "auto",
+        "note": "Нормальний ритм"
+      },
+      {
+        "id": "seed-sl-b2",
+        "memberId": "b",
+        "bedtime": 1797633900000,
+        "wakeTime": 1797662340000,
+        "quality": 5,
+        "source": "quick",
+        "note": "Глибокий сон"
+      },
+      {
+        "id": "seed-sl-b3",
+        "memberId": "b",
+        "bedtime": 1797551400000,
+        "wakeTime": 1797574800000,
+        "quality": 3,
+        "source": "auto",
+        "note": "Прокинувся від будильника"
+      }
+    ],
+    "media": {
+      "mode": "video",
+      "trackId": "morning-tea",
+      "activePlaylistItemId": null,
+      "videoUrl": "",
+      "videoTitle": "Вечірній кінозал",
+      "isPlaying": false,
+      "positionSec": 0,
+      "updatedAt": 1797772014146,
+      "updatedBy": "b"
+    },
+    "playlist": [],
+    "bucketList": [
+      {
+        "id": "seed-bk-1",
+        "title": "Переглянути «Труднощі перекладу» ввечері",
+        "category": "movie",
+        "addedBy": "a",
+        "done": false,
+        "createdAt": 1797512464100
+      },
+      {
+        "id": "seed-bk-2",
+        "title": "Зібрати спільний осінній плейліст",
+        "category": "music",
+        "addedBy": "b",
+        "done": false,
+        "createdAt": 1797598864100
+      },
+      {
+        "id": "seed-bk-3",
+        "title": "Запланувати вихідні та купити квитки",
+        "category": "plan",
+        "addedBy": "a",
+        "done": false,
+        "createdAt": 1797685264100
+      },
+      {
+        "id": "seed-bk-4",
+        "title": "Надсилати по одному фото дня щовечора",
+        "category": "talk",
+        "addedBy": "b",
+        "done": true,
+        "createdAt": 1797339664100
+      }
+    ],
+    "wishlist": [],
+    "dailySongs": [],
+    "schedule": [],
+    "careNotes": [],
+    "drawing": {
+      "dataUrl": null,
+      "updatedBy": null,
+      "updatedAt": 0
+    }
+  },
+  "2U9-RT3": {
+    "roomId": "2U9-RT3",
+    "joinedSlots": [
+      "a",
+      "b"
+    ],
+    "distanceKm": 618,
+    "startedAt": "2026-07-31",
+    "updatedAt": 1797771810919,
+    "members": {
+      "a": {
+        "id": "a",
+        "name": "Оля",
+        "petName": "Морі",
+        "petKind": "shiba",
+        "status": "free",
+        "statusNote": "Чекаю, поки приєднається друг",
+        "city": "Київ",
+        "timezone": "Europe/Kyiv",
+        "lastSeen": 1797771810923,
+        "isSleeping": false,
+        "sleepStartedAt": null,
+        "lastActivityAt": 1797771810772,
+        "online": false,
+        "petAffection": 78,
+        "petEnergy": 84,
+        "birthday": "2004-01-10"
+      },
+      "b": {
+        "id": "b",
+        "name": "Тарас",
+        "petName": "Юна",
+        "petKind": "cat",
+        "status": "free",
+        "statusNote": "Щойно приєднався(-лась)!",
+        "city": "Львів",
+        "timezone": "Europe/Warsaw",
+        "lastSeen": 1797771810924,
+        "isSleeping": false,
+        "sleepStartedAt": null,
+        "lastActivityAt": 1797771810796,
+        "online": false,
+        "petAffection": 72,
+        "petEnergy": 68,
+        "birthday": "2003-01-15"
+      }
+    },
+    "messages": [],
+    "moods": [],
+    "sleepLogs": [],
+    "media": {
+      "mode": "music",
+      "trackId": "rainy-loft",
+      "activePlaylistItemId": null,
+      "videoUrl": "",
+      "videoTitle": "Вечірній кінозал",
+      "isPlaying": false,
+      "positionSec": 0,
+      "updatedAt": 1797771810772,
+      "updatedBy": "a"
+    },
+    "playlist": [],
+    "wishlist": [],
+    "bucketList": [
+      {
+        "id": "seed-bk-1",
+        "title": "Переглянути «Труднощі перекладу» ввечері",
+        "category": "movie",
+        "addedBy": "a",
+        "done": false,
+        "createdAt": 1797512610772
+      },
+      {
+        "id": "seed-bk-2",
+        "title": "Зібрати спільний осінній плейліст",
+        "category": "music",
+        "addedBy": "b",
+        "done": false,
+        "createdAt": 1797599010772
+      },
+      {
+        "id": "seed-bk-3",
+        "title": "Запланувати вихідні та купити квитки",
+        "category": "plan",
+        "addedBy": "a",
+        "done": false,
+        "createdAt": 1797685410772
+      },
+      {
+        "id": "seed-bk-4",
+        "title": "Надсилати по одному фото дня щовечора",
+        "category": "talk",
+        "addedBy": "b",
+        "done": true,
+        "createdAt": 1797339810772
+      }
+    ],
+    "dailySongs": [],
+    "schedule": [],
+    "careNotes": [],
+    "drawing": {
+      "dataUrl": null,
+      "updatedBy": null,
+      "updatedAt": 0
+    }
+  },
+  "XJF-DL7": {
+    "roomId": "XJF-DL7",
+    "joinedSlots": [
+      "a",
+      "b"
+    ],
+    "distanceKm": 618,
+    "startedAt": "2026-07-31",
+    "updatedAt": 1797795081895,
+    "members": {
+      "a": {
+        "id": "a",
+        "name": "Оля",
+        "petName": "Юна",
+        "petKind": "shiba",
+        "status": "free",
+        "statusNote": "Чекаю, поки приєднається друг",
+        "city": "Київ",
+        "timezone": "Europe/Kyiv",
+        "lastSeen": 1797795081866,
+        "isSleeping": false,
+        "sleepStartedAt": null,
+        "lastActivityAt": 1797795081866,
+        "online": false,
+        "petAffection": 78,
+        "petEnergy": 84,
+        "birthday": "",
+        "gender": "female"
+      },
+      "b": {
+        "id": "b",
+        "name": "Ігор",
+        "petName": "Морі",
+        "petKind": "cat",
+        "status": "free",
+        "statusNote": "Щойно приєднався!",
+        "city": "Варшава",
+        "timezone": "Europe/Warsaw",
+        "lastSeen": 1797795081895,
+        "isSleeping": false,
+        "sleepStartedAt": null,
+        "lastActivityAt": 1797795081895,
+        "online": false,
+        "petAffection": 72,
+        "petEnergy": 68,
+        "birthday": "",
+        "gender": "male"
+      }
+    },
+    "messages": [],
+    "moods": [],
+    "sleepLogs": [],
+    "media": {
+      "mode": "music",
+      "trackId": "rainy-loft",
+      "activePlaylistItemId": null,
+      "videoUrl": "",
+      "videoTitle": "Вечірній кінозал",
+      "isPlaying": false,
+      "positionSec": 0,
+      "updatedAt": 1797795081866,
+      "updatedBy": "a"
+    },
+    "playlist": [],
+    "dailySongs": [],
+    "schedule": [],
+    "careNotes": [],
+    "drawing": {
+      "dataUrl": null,
+      "updatedBy": null,
+      "updatedAt": 0
+    },
+    "wishlist": [],
+    "bucketList": [
+      {
+        "id": "seed-bk-1",
+        "title": "Переглянути «Труднощі перекладу» ввечері",
+        "category": "movie",
+        "addedBy": "a",
+        "done": false,
+        "createdAt": 1797535881866
+      },
+      {
+        "id": "seed-bk-2",
+        "title": "Зібрати спільний осінній плейліст",
+        "category": "music",
+        "addedBy": "b",
+        "done": false,
+        "createdAt": 1797622281866
+      },
+      {
+        "id": "seed-bk-3",
+        "title": "Запланувати вихідні та купити квитки",
+        "category": "plan",
+        "addedBy": "a",
+        "done": false,
+        "createdAt": 1797708681866
+      },
+      {
+        "id": "seed-bk-4",
+        "title": "Надсилати по одному фото дня щовечора",
+        "category": "talk",
+        "addedBy": "b",
+        "done": true,
+        "createdAt": 1797363081866
+      }
+    ]
+  },
+  "WFP-DRE": {
+    "roomId": "WFP-DRE",
+    "joinedSlots": [
+      "a",
+      "b"
+    ],
+    "distanceKm": 618,
+    "startedAt": "2026-07-31",
+    "updatedAt": 1797795089335,
+    "members": {
+      "a": {
+        "id": "a",
+        "name": "Оля",
+        "petName": "Юна",
+        "petKind": "shiba",
+        "status": "free",
+        "statusNote": "Чекаю, поки приєднається друг",
+        "city": "Київ",
+        "timezone": "Europe/Kyiv",
+        "lastSeen": 1797795089313,
+        "isSleeping": false,
+        "sleepStartedAt": null,
+        "lastActivityAt": 1797795089313,
+        "online": false,
+        "petAffection": 78,
+        "petEnergy": 84,
+        "birthday": "",
+        "gender": "female"
+      },
+      "b": {
+        "id": "b",
+        "name": "Ігор",
+        "petName": "Морі",
+        "petKind": "cat",
+        "status": "free",
+        "statusNote": "Щойно приєднався!",
+        "city": "Варшава",
+        "timezone": "Europe/Warsaw",
+        "lastSeen": 1797795089335,
+        "isSleeping": false,
+        "sleepStartedAt": null,
+        "lastActivityAt": 1797795089335,
+        "online": false,
+        "petAffection": 72,
+        "petEnergy": 68,
+        "birthday": "",
+        "gender": "male"
+      }
+    },
+    "messages": [],
+    "moods": [],
+    "sleepLogs": [],
+    "media": {
+      "mode": "music",
+      "trackId": "rainy-loft",
+      "activePlaylistItemId": null,
+      "videoUrl": "",
+      "videoTitle": "Вечірній кінозал",
+      "isPlaying": false,
+      "positionSec": 0,
+      "updatedAt": 1797795089313,
+      "updatedBy": "a"
+    },
+    "playlist": [],
+    "dailySongs": [],
+    "schedule": [],
+    "careNotes": [],
+    "drawing": {
+      "dataUrl": null,
+      "updatedBy": null,
+      "updatedAt": 0
+    },
+    "wishlist": [],
+    "bucketList": [
+      {
+        "id": "seed-bk-1",
+        "title": "Переглянути «Труднощі перекладу» ввечері",
+        "category": "movie",
+        "addedBy": "a",
+        "done": false,
+        "createdAt": 1797535889313
+      },
+      {
+        "id": "seed-bk-2",
+        "title": "Зібрати спільний осінній плейліст",
+        "category": "music",
+        "addedBy": "b",
+        "done": false,
+        "createdAt": 1797622289313
+      },
+      {
+        "id": "seed-bk-3",
+        "title": "Запланувати вихідні та купити квитки",
+        "category": "plan",
+        "addedBy": "a",
+        "done": false,
+        "createdAt": 1797708689313
+      },
+      {
+        "id": "seed-bk-4",
+        "title": "Надсилати по одному фото дня щовечора",
+        "category": "talk",
+        "addedBy": "b",
+        "done": true,
+        "createdAt": 1797363089313
+      }
+    ]
+  },
+  "4Q3-SJV": {
+    "roomId": "4Q3-SJV",
+    "joinedSlots": [
+      "a",
+      "b"
+    ],
+    "distanceKm": 618,
+    "startedAt": "2026-07-31",
+    "updatedAt": 1797795110089,
+    "members": {
+      "a": {
+        "id": "a",
+        "name": "Оля",
+        "petName": "Юна",
+        "petKind": "shiba",
+        "status": "free",
+        "statusNote": "Чекаю, поки приєднається друг",
+        "city": "Київ",
+        "timezone": "Europe/Kyiv",
+        "lastSeen": 1797795109730,
+        "isSleeping": false,
+        "sleepStartedAt": null,
+        "lastActivityAt": 1797795109698,
+        "online": false,
+        "petAffection": 78,
+        "petEnergy": 84,
+        "birthday": "",
+        "gender": "female"
+      },
+      "b": {
+        "id": "b",
+        "name": "Ігор",
+        "petName": "Морі",
+        "petKind": "cat",
+        "status": "free",
+        "statusNote": "Щойно приєднався!",
+        "city": "Варшава",
+        "timezone": "Europe/Warsaw",
+        "lastSeen": 1797795109735,
+        "isSleeping": false,
+        "sleepStartedAt": null,
+        "lastActivityAt": 1797795109718,
+        "online": false,
+        "petAffection": 76,
+        "petEnergy": 76,
+        "birthday": "",
+        "gender": "male",
+        "petReaction": {
+          "key": "treat",
+          "emoji": "🍵",
+          "text": "Смакує гостинець і дякує лапкою",
+          "fromId": "a",
+          "at": 1797795110089
+        }
+      }
+    },
+    "messages": [],
+    "moods": [],
+    "sleepLogs": [],
+    "media": {
+      "mode": "music",
+      "trackId": "rainy-loft",
+      "activePlaylistItemId": null,
+      "videoUrl": "",
+      "videoTitle": "Вечірній кінозал",
+      "isPlaying": false,
+      "positionSec": 0,
+      "updatedAt": 1797795109698,
+      "updatedBy": "a"
+    },
+    "playlist": [],
+    "dailySongs": [],
+    "schedule": [],
+    "careNotes": [],
+    "drawing": {
+      "dataUrl": null,
+      "updatedBy": null,
+      "updatedAt": 0
+    },
+    "wishlist": [],
+    "bucketList": [
+      {
+        "id": "seed-bk-1",
+        "title": "Переглянути «Труднощі перекладу» ввечері",
+        "category": "movie",
+        "addedBy": "a",
+        "done": false,
+        "createdAt": 1797535909698
+      },
+      {
+        "id": "seed-bk-2",
+        "title": "Зібрати спільний осінній плейліст",
+        "category": "music",
+        "addedBy": "b",
+        "done": false,
+        "createdAt": 1797622309698
+      },
+      {
+        "id": "seed-bk-3",
+        "title": "Запланувати вихідні та купити квитки",
+        "category": "plan",
+        "addedBy": "a",
+        "done": false,
+        "createdAt": 1797708709698
+      },
+      {
+        "id": "seed-bk-4",
+        "title": "Надсилати по одному фото дня щовечора",
+        "category": "talk",
+        "addedBy": "b",
+        "done": true,
+        "createdAt": 1797363109698
+      }
+    ]
+  },
+  "V89-7X5": {
+    "roomId": "V89-7X5",
+    "joinedSlots": [
+      "a",
+      "b"
+    ],
+    "distanceKm": 618,
+    "startedAt": "2026-07-31",
+    "updatedAt": 1797795204857,
+    "members": {
+      "a": {
+        "id": "a",
+        "name": "Оля",
+        "petName": "Юна",
+        "petKind": "shiba",
+        "status": "free",
+        "statusNote": "Чекаю, поки приєднається друг",
+        "city": "Київ",
+        "timezone": "Europe/Kyiv",
+        "lastSeen": 1797795204851,
+        "isSleeping": false,
+        "sleepStartedAt": null,
+        "lastActivityAt": 1797795204816,
+        "online": true,
+        "petAffection": 78,
+        "petEnergy": 84,
+        "birthday": "",
+        "gender": "female"
+      },
+      "b": {
+        "id": "b",
+        "name": "Ігор",
+        "petName": "Морі",
+        "petKind": "cat",
+        "status": "free",
+        "statusNote": "Щойно приєднався!",
+        "city": "Варшава",
+        "timezone": "Europe/Warsaw",
+        "lastSeen": 1797795204856,
+        "isSleeping": false,
+        "sleepStartedAt": null,
+        "lastActivityAt": 1797795204838,
+        "online": true,
+        "petAffection": 72,
+        "petEnergy": 68,
+        "birthday": "",
+        "gender": "male"
+      }
+    },
+    "messages": [],
+    "moods": [],
+    "sleepLogs": [],
+    "media": {
+      "mode": "music",
+      "trackId": "rainy-loft",
+      "activePlaylistItemId": null,
+      "videoUrl": "",
+      "videoTitle": "Вечірній кінозал",
+      "isPlaying": false,
+      "positionSec": 0,
+      "updatedAt": 1797795204816,
+      "updatedBy": "a"
+    },
+    "playlist": [],
+    "dailySongs": [],
+    "schedule": [
+      {
+        "id": "test-sch-a",
+        "ownerId": "a",
+        "dayOfWeek": 1,
+        "startTime": "09:00",
+        "title": "Математика",
+        "category": "school",
+        "note": ""
+      },
+      {
+        "id": "test-sch-spoof",
+        "ownerId": "b",
+        "dayOfWeek": 1,
+        "startTime": "10:00",
+        "title": "Фізика",
+        "category": "school",
+        "note": ""
+      }
+    ],
+    "careNotes": [],
+    "drawing": {
+      "dataUrl": null,
+      "updatedBy": null,
+      "updatedAt": 0
+    },
+    "wishlist": [],
+    "bucketList": [
+      {
+        "id": "seed-bk-1",
+        "title": "Переглянути «Труднощі перекладу» ввечері",
+        "category": "movie",
+        "addedBy": "a",
+        "done": false,
+        "createdAt": 1797536004816
+      },
+      {
+        "id": "seed-bk-2",
+        "title": "Зібрати спільний осінній плейліст",
+        "category": "music",
+        "addedBy": "b",
+        "done": false,
+        "createdAt": 1797622404816
+      },
+      {
+        "id": "seed-bk-3",
+        "title": "Запланувати вихідні та купити квитки",
+        "category": "plan",
+        "addedBy": "a",
+        "done": false,
+        "createdAt": 1797708804816
+      },
+      {
+        "id": "seed-bk-4",
+        "title": "Надсилати по одному фото дня щовечора",
+        "category": "talk",
+        "addedBy": "b",
+        "done": true,
+        "createdAt": 1797363204816
+      }
+    ]
+  }
+}

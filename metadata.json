@@ -1,0 +1,6 @@
+{
+  "name": "Poruch — Простір для друзів",
+  "description": "Сучасний затишний простір для друзів на відстані: статуси, онлайн/офлайн чат, спільний перегляд і музика, банка настрою, трекер сну та адаптивні фони.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
