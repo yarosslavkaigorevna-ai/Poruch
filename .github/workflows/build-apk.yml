@@ -42,15 +42,16 @@ jobs:
 
       - name: Accept Android SDK licenses
         run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
-
-      - name: Build debug APK
+          
+      - name: Build and Sign Release APK
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
-
-      - name: Prepare Poruch.apk
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk Poruch.apk
+          ./gradlew assembleRelease --no-daemon
+          keytool -genkey -v -keystore release.keystore -alias poruch -keyalg RSA -keysize 2048 -validity 10000 -storepass 123456 -keypass 123456 -dname "CN=Poruch, OU=App, O=Poruch, L=Kyiv, S=Kyiv, C=UA"
+          BUILD_TOOLS=$(ls -d $ANDROID_HOME/build-tools/* | tail -n 1)
+          $BUILD_TOOLS/zipalign -v -p 4 app/build/outputs/apk/release/app-release-unsigned.apk app/build/outputs/apk/release/app-release-aligned.apk
+          $BUILD_TOOLS/apksigner sign --ks release.keystore --ks-pass pass:123456 --key-pass pass:123456 --out ../Poruch.apk app/build/outputs/apk/release/app-release-aligned.apk
 
       - name: Upload Poruch.apk artifact
         uses: actions/upload-artifact@v4
@@ -59,3 +60,5 @@ jobs:
           path: Poruch.apk
           if-no-files-found: error
           retention-days: 30
+
+      
