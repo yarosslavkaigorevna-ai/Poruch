@@ -51,15 +51,18 @@ export const WallpaperThemeDrawer: React.FC<WallpaperThemeDrawerProps> = ({
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:justify-end bg-black/45 backdrop-blur-sm">
+    <div className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center sm:justify-end bg-black/45 backdrop-blur-sm">
       <div className="absolute inset-0" onClick={onClose} aria-hidden="true" />
       <aside
         className="surface-strong relative z-10 flex max-h-[90vh] sm:h-full sm:max-h-screen w-full sm:max-w-[420px] flex-col rounded-t-3xl sm:rounded-none sm:rounded-l-3xl overflow-hidden"
         style={{ borderLeft: '1px solid var(--app-border)' }}
       >
         <div
-          className="flex items-center justify-between px-5 py-4"
-          style={{ borderBottom: '1px solid var(--app-border)' }}
+          className="flex items-center justify-between px-5 pb-4 pt-4"
+          style={{
+            paddingTop: 'max(1rem, env(safe-area-inset-top, 16px))',
+            borderBottom: '1px solid var(--app-border)',
+          }}
         >
           <div>
             <h2 className="font-display text-lg font-bold tracking-tight">Фон і палітра</h2>

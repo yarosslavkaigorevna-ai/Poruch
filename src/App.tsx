@@ -1,10 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import {
-  Bell,
-  BellOff,
   Cake,
   CalendarDays,
-  Download,
   Gift,
   Heart,
   HeartHandshake,
@@ -289,8 +286,9 @@ export default function App() {
       <div className="relative z-10 flex min-h-screen flex-col">
         {/* Clean 3-zone Top Navigation Bar with always-visible 3-lines Settings button */}
         <header
-          className="sticky top-0 z-30 h-14 px-3 sm:px-5 lg:px-6 flex items-center justify-between gap-2 sm:gap-3 lg:gap-4"
+          className="sticky top-0 z-40 px-3 sm:px-5 lg:px-6 pb-3 flex items-center justify-between gap-2 sm:gap-3 lg:gap-4"
           style={{
+            paddingTop: 'calc(env(safe-area-inset-top, 24px) + 12px)',
             backgroundColor: 'var(--app-surface)',
             borderBottom: '1px solid var(--app-border)',
             backdropFilter: 'blur(var(--app-blur))',
@@ -300,7 +298,7 @@ export default function App() {
           <button
             type="button"
             onClick={() => setTab('home')}
-            className="font-display text-lg font-extrabold tracking-tight whitespace-nowrap shrink-0 cursor-pointer"
+            className="font-display text-lg font-extrabold tracking-tight whitespace-nowrap shrink-0 cursor-pointer touch-manipulation py-1"
           >
             Poruch
           </button>
@@ -334,13 +332,13 @@ export default function App() {
             </div>
           )}
 
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <div className="relative z-10 flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={() => theme.setNightPreview((v) => !v)}
               title={theme.isStarryNight ? 'Вимкнути зоряну ніч' : 'Увімкнути зоряну ніч'}
               aria-label="Перемкнути зоряну ніч"
-              className="hidden xl:inline-flex min-h-[38px] min-w-[38px] items-center justify-center rounded-xl shrink-0 cursor-pointer"
+              className="hidden xl:inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl shrink-0 cursor-pointer touch-manipulation"
               style={{
                 backgroundColor: theme.isStarryNight ? 'var(--app-accent-soft)' : 'var(--app-surface-strong)',
                 border: theme.isStarryNight ? '1px solid var(--app-accent)' : '1px solid var(--app-border)',
@@ -351,41 +349,12 @@ export default function App() {
             </button>
             <button
               type="button"
-              onClick={handleToggleNotifications}
-              title={notifEnabled ? 'Сповіщення зі значком сердечка увімкнено' : 'Увімкнути сповіщення'}
-              aria-label={notifEnabled ? 'Вимкнути сповіщення' : 'Увімкнути сповіщення'}
-              className="inline-flex min-h-[36px] min-w-[36px] sm:min-h-[38px] sm:min-w-[38px] items-center justify-center rounded-xl shrink-0 cursor-pointer"
-              style={{
-                backgroundColor: notifEnabled ? 'var(--app-accent-soft)' : 'var(--app-surface-strong)',
-                border: notifEnabled ? '1px solid var(--app-accent)' : '1px solid var(--app-border)',
-                color: notifEnabled ? 'var(--app-accent)' : 'var(--app-ink-muted)',
-              }}
-            >
-              {notifEnabled ? <Bell className="h-4 w-4" /> : <BellOff className="h-4 w-4" />}
-            </button>
-            <button
-              type="button"
-              onClick={() => setInstallOpen(true)}
-              title="Завантажити Poruch як програму"
-              aria-label="Завантажити Poruch"
-              className="inline-flex min-h-[36px] min-w-[36px] sm:min-h-[38px] sm:min-w-[38px] xl:px-3 items-center justify-center gap-1.5 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer"
-              style={{
-                backgroundColor: 'var(--app-surface-strong)',
-                border: '1px solid var(--app-border)',
-                color: 'var(--app-ink)',
-              }}
-            >
-              <Download className="h-3.5 w-3.5" />
-              <span className="hidden xl:inline">{tr(lang, 'downloadBtn')}</span>
-            </button>
-            <button
-              type="button"
               onClick={() => setThemeOpen(true)}
               aria-label={tr(lang, 'themeBtn')}
               title={tr(lang, 'themeBtn')}
-              className="btn-accent inline-flex min-h-[36px] min-w-[36px] sm:min-h-[38px] sm:min-w-[38px] xl:px-3.5 items-center justify-center gap-2 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
+              className="btn-accent inline-flex min-h-[42px] min-w-[42px] xl:px-3.5 items-center justify-center gap-2 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer touch-manipulation"
             >
-              <Palette className="h-3.5 w-3.5" />
+              <Palette className="h-4 w-4" />
               <span className="hidden xl:inline">{tr(lang, 'themeBtn')}</span>
             </button>
             <button
@@ -393,14 +362,14 @@ export default function App() {
               onClick={() => setSettingsOpen(true)}
               title="Налаштування (мова, шрифт, вихід)"
               aria-label="Відкрити меню налаштувань"
-              className="inline-flex min-h-[38px] min-w-[38px] items-center justify-center rounded-xl shrink-0 cursor-pointer"
+              className="inline-flex min-h-[42px] min-w-[42px] items-center justify-center rounded-xl shrink-0 cursor-pointer touch-manipulation"
               style={{
                 backgroundColor: settingsOpen ? 'var(--app-accent-soft)' : 'var(--app-surface-strong)',
                 border: settingsOpen ? '1.5px solid var(--app-accent)' : '1px solid var(--app-border-strong)',
                 color: settingsOpen ? 'var(--app-accent)' : 'var(--app-ink)',
               }}
             >
-              <Menu className="h-[18px] w-[18px]" strokeWidth={2.2} />
+              <Menu className="h-5 w-5" strokeWidth={2.2} />
             </button>
           </div>
         </header>

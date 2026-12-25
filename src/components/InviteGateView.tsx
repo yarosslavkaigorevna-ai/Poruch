@@ -46,7 +46,7 @@ export const InviteGateView: React.FC<InviteGateViewProps> = ({
   onLogout,
 }) => {
   const [nowMs, setNowMs] = useState(() => Date.now());
-  const [copiedWhat, setCopiedWhat] = useState<'link' | 'code' | null>(null);
+  const [copiedCode, setCopiedCode] = useState(false);
   const [friendCodeDraft, setFriendCodeDraft] = useState(initialFriendCode);
   const [joinError, setJoinError] = useState('');
 
@@ -55,13 +55,13 @@ export const InviteGateView: React.FC<InviteGateViewProps> = ({
     return () => window.clearInterval(t);
   }, []);
 
-  const inviteUrl = `${window.location.origin}/?invite=${encodeURIComponent(inviteCode)}`;
   const asset = PET_ASSETS[me.petKind] || PET_ASSETS.shiba;
+  const shareText = `Привіт! Приєднуйся до нашого спільного простору Poruch 🤍\nВведи мій код запрошення у застосунку: ${inviteCode}`;
 
-  const copyText = (value: string, what: 'link' | 'code') => {
-    navigator.clipboard?.writeText(value).catch(() => {});
-    setCopiedWhat(what);
-    window.setTimeout(() => setCopiedWhat(null), 1800);
+  const copyCode = (textToCopy: string = inviteCode) => {
+    navigator.clipboard?.writeText(textToCopy).catch(() => {});
+    setCopiedCode(true);
+    window.setTimeout(() => setCopiedCode(false), 1800);
   };
 
   const handleShare = async () => {
@@ -69,15 +69,14 @@ export const InviteGateView: React.FC<InviteGateViewProps> = ({
       try {
         await navigator.share({
           title: 'Запрошення в Poruch',
-          text: `Приєднуйся до нашого спільного простору Poruch! Мій код: ${inviteCode}`,
-          url: inviteUrl,
+          text: shareText,
         });
         return;
       } catch {
         // fallback to copy
       }
     }
-    copyText(inviteUrl, 'link');
+    copyCode(shareText);
   };
 
   const handleJoinSubmit = async (e: React.FormEvent) => {
@@ -167,7 +166,7 @@ export const InviteGateView: React.FC<InviteGateViewProps> = ({
               Зʼєднайся зі своїм другом
             </h2>
             <p className="mt-1.5 text-sm leading-relaxed text-[var(--app-ink-muted)] max-w-xl">
-              Надішли другу свій код чи посилання — або введи код друга нижче. Щойно ви зʼєднаєтесь, на обох телефонах одночасно відкриється весь Poruch.
+              Надішли другу свій код запрошення — або введи код друга нижче. Щойно ви зʼєднаєтесь, на обох телефонах одночасно відкриється весь Poruch.
             </p>
           </div>
 
@@ -175,50 +174,32 @@ export const InviteGateView: React.FC<InviteGateViewProps> = ({
             className="rounded-2xl p-4 sm:p-5 space-y-4"
             style={{ backgroundColor: 'var(--app-surface-muted)', border: '1.5px solid var(--app-accent)' }}
           >
-            <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-col items-center text-center gap-1.5 py-2">
               <span className="text-xs font-medium text-[var(--app-ink-muted)]">
                 Твій унікальний код запрошення
               </span>
-              <span className="font-mono-num text-2xl font-bold tracking-[0.16em]">
+              <span className="font-mono-num text-3xl sm:text-4xl font-bold tracking-[0.2em]">
                 {inviteCode}
               </span>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <div
-                className="min-w-0 flex-1 truncate rounded-xl px-3.5 py-2.5 font-mono-num text-xs"
-                style={{ backgroundColor: 'var(--app-surface-strong)', border: '1px solid var(--app-border)' }}
-              >
-                {inviteUrl}
-              </div>
-              <button
-                type="button"
-                onClick={() => copyText(inviteUrl, 'link')}
-                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3.5 text-xs font-semibold cursor-pointer shrink-0"
-                style={{ backgroundColor: 'var(--app-surface-strong)', border: '1px solid var(--app-border)' }}
-              >
-                {copiedWhat === 'link' ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-                {copiedWhat === 'link' ? tr(lang, 'copied') : tr(lang, 'copyLinkBtn')}
-              </button>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <button
                 type="button"
                 onClick={handleShare}
-                className="btn-accent inline-flex min-h-[46px] items-center justify-center gap-2 rounded-2xl px-4 text-sm font-semibold cursor-pointer"
+                className="btn-accent inline-flex min-h-[46px] items-center justify-center gap-2 rounded-2xl px-4 text-sm font-semibold cursor-pointer touch-manipulation"
               >
                 <Share2 className="h-4 w-4" />
                 {tr(lang, 'inviteBtn')}
               </button>
               <button
                 type="button"
-                onClick={() => copyText(inviteCode, 'code')}
-                className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-2xl px-4 text-sm font-semibold cursor-pointer"
+                onClick={() => copyCode(inviteCode)}
+                className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-2xl px-4 text-sm font-semibold cursor-pointer touch-manipulation"
                 style={{ backgroundColor: 'var(--app-surface-strong)', border: '1px solid var(--app-border)' }}
               >
-                {copiedWhat === 'code' ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-                {copiedWhat === 'code' ? tr(lang, 'copied') : tr(lang, 'copyCodeBtn')}
+                {copiedCode ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
+                {copiedCode ? tr(lang, 'copied') : tr(lang, 'copyCodeBtn')}
               </button>
             </div>
           </div>

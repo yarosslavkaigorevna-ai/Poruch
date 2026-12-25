@@ -2,82 +2,140 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
+    // --- Допоміжні функції безпеки ---
     function isSignedIn() {
       return request.auth != null;
     }
 
-    function isRoomParticipant(roomId) {
-      return isSignedIn()
-        && request.auth.uid in get(/databases/$(database)/documents/rooms/$(roomId)).data.participantUids;
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
     }
 
-    // Приватні профілі користувачів: читати й редагувати може лише власник
+    function roomDoc(roomId) {
+      return get(/databases/$(database)/documents/rooms/$(roomId));
+    }
+
+    function isParticipantData(data) {
+      return isSignedIn()
+        && data.participantUids is list
+        && data.participantUids.size() == 2
+        && request.auth.uid in data.participantUids;
+    }
+
+    function isRoomParticipant(roomId) {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/rooms/$(roomId))
+        && request.auth.uid in roomDoc(roomId).data.participantUids;
+    }
+
+    function isCallerSlot(roomId, slot) {
+      return (slot == 'a' && roomDoc(roomId).data.memberUidMap.a == request.auth.uid)
+        || (slot == 'b' && roomDoc(roomId).data.memberUidMap.b == request.auth.uid);
+    }
+
+    // --- 1. Приватні профілі користувачів ---
+    // Повна конфіденційність: переглядати список усіх користувачів заборонено,
+    // читати й змінювати власний документ (з email, налаштуваннями тощо) може ЛИШЕ власник.
     match /users/{uid} {
-      allow read, create, update: if isSignedIn() && request.auth.uid == uid;
+      allow get: if isOwner(uid);
+      allow list: if false;
+      allow create: if isOwner(uid)
+        && request.resource.data.uid == uid;
+      allow update: if isOwner(uid)
+        && request.resource.data.uid == uid
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.inviteCode == resource.data.inviteCode;
       allow delete: if false;
     }
 
-    // Унікальні коди запрошення (без email/пароля)
+    // --- 2. Точний пошук за кодом запрошення (без email/пароля) ---
+    // Заборонено переглядати список кодів (`list: false`). Доступ можливий
+    // лише за точним кодом (`get`), щоб знайти картку друга і з'єднатися в пару.
     match /inviteCodes/{code} {
       allow get: if isSignedIn();
       allow list: if false;
       allow create: if isSignedIn()
+        && request.resource.data.code == code
         && request.resource.data.ownerUid == request.auth.uid
-        && request.resource.data.roomId == null;
+        && request.resource.data.roomId == null
+        && request.resource.data.pairedWithUid == null;
       allow update: if isSignedIn() && (
-        // Власник може оновлювати свою картку профілю до об'єднання
-        (resource.data.ownerUid == request.auth.uid && resource.data.roomId == null)
-        // Друг може один раз приєднатися до вільного коду
-        || (resource.data.ownerUid != request.auth.uid
-            && resource.data.roomId == null
-            && request.resource.data.ownerUid == resource.data.ownerUid
-            && request.resource.data.pairedWithUid == request.auth.uid
-            && request.resource.data.roomId is string)
+        // Власник оновлює власну картку до об'єднання в пару
+        (
+          resource.data.ownerUid == request.auth.uid
+          && resource.data.roomId == null
+          && resource.data.pairedWithUid == null
+          && request.resource.data.ownerUid == resource.data.ownerUid
+          && request.resource.data.code == resource.data.code
+          && request.resource.data.roomId == null
+          && request.resource.data.pairedWithUid == null
+        )
+        // Друг може один раз приєднатися за точним вільним кодом
+        || (
+          resource.data.ownerUid != request.auth.uid
+          && resource.data.roomId == null
+          && resource.data.pairedWithUid == null
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['roomId', 'pairedWithUid'])
+          && request.resource.data.pairedWithUid == request.auth.uid
+          && request.resource.data.roomId is string
+        )
       );
       allow delete: if false;
     }
 
-    // Спільна кімната пари
+    // --- 3. Спільна кімната пари (повна ізоляція за uid) ---
+    // Перелік усіх кімнат заборонено (`list: false`). Читати й оновлювати кімнату,
+    // включно з чек-листами, фото/аватарами, спільним малюванням, розкладом, піснею дня,
+    // нотатками турботи, медіа та вішлістом, можуть ВИКЛЮЧНО два її учасники.
     match /rooms/{roomId} {
-      allow read: if isSignedIn() && request.auth.uid in resource.data.participantUids;
-      allow create: if isSignedIn()
-        && request.resource.data.participantUids is list
-        && request.resource.data.participantUids.size() == 2
-        && request.auth.uid in request.resource.data.participantUids;
-      allow update: if isSignedIn()
-        && request.auth.uid in resource.data.participantUids
-        && request.resource.data.participantUids == resource.data.participantUids;
+      allow get: if isParticipantData(resource.data);
+      allow list: if false;
+      allow create: if isParticipantData(request.resource.data)
+        && request.resource.data.roomId == roomId
+        && request.resource.data.participantUids[0] != request.resource.data.participantUids[1]
+        && request.resource.data.memberUidMap.a in request.resource.data.participantUids
+        && request.resource.data.memberUidMap.b in request.resource.data.participantUids
+        && request.resource.data.memberUidMap.a != request.resource.data.memberUidMap.b;
+      allow update: if isParticipantData(resource.data)
+        && request.resource.data.participantUids == resource.data.participantUids
+        && request.resource.data.memberUidMap == resource.data.memberUidMap
+        && request.resource.data.roomId == resource.data.roomId;
       allow delete: if false;
 
-      // Чат (онлайн/офлайн)
+      // Чат та повідомлення (онлайн/офлайн): доступ лише для двох учасників пари
       match /messages/{msgId} {
-        allow read, create, update: if isRoomParticipant(roomId);
+        allow read: if isRoomParticipant(roomId);
+        allow create: if isRoomParticipant(roomId)
+          && isCallerSlot(roomId, request.resource.data.senderId);
+        allow update: if isRoomParticipant(roomId)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reactions']);
         allow delete: if false;
       }
 
-      // Банка настрою (кожен видаляє лише свої записи)
+      // Банка настрою та стани: бачать обидва учасники пари, створює/видаляє лише автор
       match /moods/{moodId} {
-        allow read, create: if isRoomParticipant(roomId);
+        allow read: if isRoomParticipant(roomId);
+        allow create: if isRoomParticipant(roomId)
+          && isCallerSlot(roomId, request.resource.data.memberId);
+        allow update: if false;
         allow delete: if isRoomParticipant(roomId)
-          && (
-            (resource.data.memberId == 'a'
-              && get(/databases/$(database)/documents/rooms/$(roomId)).data.memberUidMap.a == request.auth.uid)
-            || (resource.data.memberId == 'b'
-              && get(/databases/$(database)/documents/rooms/$(roomId)).data.memberUidMap.b == request.auth.uid)
-          );
+          && isCallerSlot(roomId, resource.data.memberId);
       }
 
-      // Трекер сну (кожен видаляє лише свої записи)
+      // Історія сну: бачать обидва учасники пари, створює/видаляє лише автор
       match /sleepLogs/{logId} {
-        allow read, create: if isRoomParticipant(roomId);
+        allow read: if isRoomParticipant(roomId);
+        allow create: if isRoomParticipant(roomId)
+          && isCallerSlot(roomId, request.resource.data.memberId);
+        allow update: if false;
         allow delete: if isRoomParticipant(roomId)
-          && (
-            (resource.data.memberId == 'a'
-              && get(/databases/$(database)/documents/rooms/$(roomId)).data.memberUidMap.a == request.auth.uid)
-            || (resource.data.memberId == 'b'
-              && get(/databases/$(database)/documents/rooms/$(roomId)).data.memberUidMap.b == request.auth.uid)
-          );
+          && isCallerSlot(roomId, resource.data.memberId);
       }
+    }
+
+    // --- 4. Повна відмова для будь-яких інших шляхів та сторонніх запитів ---
+    match /{document=**} {
+      allow read, write: if false;
     }
   }
 }
