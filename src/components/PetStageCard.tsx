@@ -111,8 +111,10 @@ export const PetStageCard: React.FC<PetStageCardProps> = ({
   }, []);
 
   useEffect(() => {
-    setNoteDraft(me.statusNote);
-  }, [me.statusNote]);
+    if (!editingNote) {
+      setNoteDraft(me.statusNote);
+    }
+  }, [me.statusNote, editingNote]);
 
   useEffect(() => {
     setOffendedDraft(me.offendedReason || '');

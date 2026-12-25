@@ -98,6 +98,10 @@ export function useSleepDetector(
       setState((prev) => {
         const gapOrigin = prev.lastHiddenAt ?? prev.lastActiveAt;
         const gapMs = now - gapOrigin;
+        // Avoid triggering a root re-render and localStorage write on every single keystroke
+        if (prev.lastHiddenAt === null && gapMs < 15000) {
+          return prev;
+        }
         if (prev.autoEnabled && gapMs >= prev.minSleepMinutes * 60 * 1000 && gapMs <= 16 * 3600 * 1000) {
           setCandidate({ bedtime: gapOrigin, wakeTime: now, durationMs: gapMs });
         }

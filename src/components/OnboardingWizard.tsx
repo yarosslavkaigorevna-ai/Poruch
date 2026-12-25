@@ -193,7 +193,7 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            code: joinCode.trim(),
+            code: joinCode.trim().toUpperCase(),
             name: cleanName,
             city: cleanCity,
             timezone,
@@ -364,8 +364,12 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({
                 <label className="block">
                   <span className="text-xs font-medium text-[var(--app-ink-muted)]">{tr(lang, 'friendCodeLabel')}</span>
                   <input
+                    type="text"
+                    autoComplete="off"
+                    autoCapitalize="characters"
+                    spellCheck={false}
                     value={joinCode}
-                    onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
+                    onChange={(e) => setJoinCode(e.target.value)}
                     maxLength={16}
                     placeholder="KAV-742"
                     className="mt-1.5 w-full min-h-[50px] rounded-2xl px-4 text-center font-mono-num text-lg font-bold tracking-widest uppercase outline-none"

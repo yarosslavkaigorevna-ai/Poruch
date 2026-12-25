@@ -220,6 +220,9 @@ export const AuthGateScreen: React.FC<AuthGateScreenProps> = ({
                 <label className="block text-xs font-medium text-[var(--app-ink-muted)]">
                   Твоє імʼя
                   <input
+                    type="text"
+                    autoComplete="given-name"
+                    autoCapitalize="words"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     maxLength={28}
@@ -283,6 +286,9 @@ export const AuthGateScreen: React.FC<AuthGateScreenProps> = ({
                 <label className="block text-xs font-medium text-[var(--app-ink-muted)]">
                   Місто (погода та відстань)
                   <input
+                    type="text"
+                    autoComplete="address-level2"
+                    autoCapitalize="words"
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
                     maxLength={40}
@@ -360,6 +366,9 @@ export const AuthGateScreen: React.FC<AuthGateScreenProps> = ({
                   })}
                 </div>
                 <input
+                  type="text"
+                  autoComplete="off"
+                  autoCapitalize="words"
                   value={petName}
                   onChange={(e) => setPetName(e.target.value)}
                   maxLength={24}
@@ -381,7 +390,11 @@ export const AuthGateScreen: React.FC<AuthGateScreenProps> = ({
               Email
               <input
                 type="email"
+                inputMode="email"
                 autoComplete="email"
+                autoCapitalize="none"
+                autoCorrect="off"
+                spellCheck={false}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="name@example.com"

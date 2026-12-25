@@ -4,8 +4,13 @@
   "webDir": "dist",
   "android": {
     "allowMixedContent": false,
-    "captureInput": true,
+    "captureInput": false,
     "webContentsDebuggingEnabled": false
+  },
+  "plugins": {
+    "Keyboard": {
+      "resize": "none"
+    }
   },
   "server": {
     "androidScheme": "https"

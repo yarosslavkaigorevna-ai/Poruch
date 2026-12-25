@@ -87,7 +87,7 @@ export const InviteGateView: React.FC<InviteGateViewProps> = ({
       setJoinError('Введи код друга.');
       return;
     }
-    const res = await onJoinByCode(friendCodeDraft.trim());
+    const res = await onJoinByCode(friendCodeDraft.trim().toUpperCase());
     if (!res.ok && res.error) setJoinError(res.error);
   };
 
@@ -235,8 +235,12 @@ export const InviteGateView: React.FC<InviteGateViewProps> = ({
             </div>
             <div className="flex flex-col sm:flex-row gap-2">
               <input
+                type="text"
+                autoComplete="off"
+                autoCapitalize="characters"
+                spellCheck={false}
                 value={friendCodeDraft}
-                onChange={(e) => setFriendCodeDraft(e.target.value.toUpperCase())}
+                onChange={(e) => setFriendCodeDraft(e.target.value)}
                 maxLength={12}
                 placeholder="Наприклад, H42-V9G"
                 className="min-w-0 flex-1 min-h-[44px] rounded-xl px-3.5 font-mono-num text-sm uppercase tracking-wider outline-none"
